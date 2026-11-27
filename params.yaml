@@ -1,0 +1,18 @@
+data:
+  train_path: data/raw/train.csv
+  later_path: data/raw/later.csv
+  holdout_path: data/raw/holdout_features.csv
+  target: litres_per_day
+  random_state: 42
+model:
+  # Choose and justify at least three configurations for Stage 2.
+  candidates:
+    - name: baseline
+      type: TODO
+    - name: candidate_2
+      type: TODO
+    - name: candidate_3
+      type: TODO
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment_name: TODO_G243_MP261
