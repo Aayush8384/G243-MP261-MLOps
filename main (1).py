@@ -1,0 +1,61 @@
+"""FastAPI inference service. Requires models/model.joblib after Stage 2."""
+import logging
+import json
+from pathlib import Path
+from typing import Literal
+
+import joblib
+import pandas as pd
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel, Field
+
+
+class PredictionRequest(BaseModel):
+    # The client's constraints must be validated here, before inference.
+    cows: int = Field(..., ge=0, le=350)
+    buffaloes: int = Field(..., ge=0)
+    fodder_price_rs: float = Field(..., ge=0)
+    temp_c: float
+    vet_visits: int = Field(..., ge=0)
+    feed_kg: float = Field(..., ge=50)
+    breed_mix: Literal["desi", "crossbred", "mixed"]
+    village_cluster: Literal["Cluster A", "Cluster B", "Cluster C"]
+
+
+class JsonFormatter(logging.Formatter):
+    def format(self, record):
+        return json.dumps({"level": record.levelname, "message": record.getMessage()})
+
+logger = logging.getLogger("mp261")
+logger.setLevel(logging.INFO)
+if not logger.handlers:
+    handler = logging.StreamHandler()
+    handler.setFormatter(JsonFormatter())
+    logger.addHandler(handler)
+
+app = FastAPI(title="MP261 Village Milk Collection API", version="1.0")
+MODEL_PATH = Path("models/model.joblib")
+_model = None
+
+
+def load_model():
+    global _model
+    if _model is None and MODEL_PATH.exists():
+        _model = joblib.load(MODEL_PATH)
+    return _model
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
+
+@app.post("/predict")
+def predict(request: PredictionRequest):
+    model = load_model()
+    if model is None:
+        raise HTTPException(status_code=503, detail="Model not trained yet; complete Stage 2 first")
+    row = pd.DataFrame([request.model_dump()])
+    value = float(model.predict(row)[0])
+    logger.info("prediction_completed")
+    return {"prediction": value}
