@@ -5,14 +5,16 @@ data:
   target: litres_per_day
   random_state: 42
 model:
-  # Choose and justify at least three configurations for Stage 2.
   candidates:
     - name: baseline
-      type: TODO
-    - name: candidate_2
-      type: TODO
-    - name: candidate_3
-      type: TODO
+      type: dummy
+
+    - name: random_forest
+      type: random_forest
+
+    - name: extra_trees
+      type: extra_trees
+
 mlflow:
   tracking_uri: sqlite:///mlflow.db
-  experiment_name: TODO_G243_MP261
+  experiment_name: G243_MP261_Stage2
