@@ -15,6 +15,9 @@ spec:
       containers:
         - name: mp261-api
           image: mp261-api:1.0
+          env:
+            - name: RUNTIME_BACKEND
+              value: kubernetes
           ports:
             - containerPort: 8000
           readinessProbe:

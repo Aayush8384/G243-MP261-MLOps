@@ -1,6 +1,7 @@
 """FastAPI inference service. Requires models/model.joblib after Stage 2."""
 import logging
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Literal
@@ -42,6 +43,7 @@ app = FastAPI(title="MP261 Village Milk Collection API", version="1.0")
 app.mount("/static", StaticFiles(directory="web"), name="static")
 MODEL_PATH = Path("models/model.joblib")
 _model = None
+RUNTIME_BACKEND = os.environ.get("RUNTIME_BACKEND", "render" if os.environ.get("RENDER") == "true" else "docker")
 
 
 def load_model():
@@ -54,6 +56,11 @@ def load_model():
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
+
+@app.get("/backend")
+def backend():
+    return {"backend": RUNTIME_BACKEND, "backend_connected": True, "cluster_connected": RUNTIME_BACKEND == "kubernetes"}
 
 
 @app.get("/")
@@ -74,4 +81,4 @@ def predict(request: PredictionRequest):
     row = pd.DataFrame([request.model_dump()])
     value = float(model.predict(row)[0])
     logger.info("prediction_completed")
-    return {"prediction": value}
+    return {"prediction": value, "backend": RUNTIME_BACKEND}

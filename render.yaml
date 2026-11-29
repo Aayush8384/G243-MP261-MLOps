@@ -11,3 +11,5 @@ services:
     envVars:
       - key: PORT
         value: "8000"
+      - key: RUNTIME_BACKEND
+        value: render

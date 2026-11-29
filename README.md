@@ -150,6 +150,14 @@ readiness/liveness probes.
 
 [Open the live MilkRoute dashboard](https://vercel-rust-eta-33.vercel.app/).
 
+The dashboard can use the [Render Docker API](https://g243-mp261-milkroute.onrender.com/)
+without keeping a local tunnel running. The Render service uses the Free plan,
+automatically deploys commits from `main`, and may take about a minute to wake
+after 15 minutes of inactivity. The Vercel dashboard uses its bundled champion
+model when the Render API is asleep or temporarily unreachable. Kubernetes is
+available as a three-replica local demonstration, using the same inference
+image; Render does not run the Kubernetes cluster.
+
 `vercel/` is a deployment project with the champion model, static dashboard,
 and a small FastAPI runtime. Set `vercel` as the Vercel Root Directory when
 importing the GitHub repository, or deploy it with the Vercel CLI. Its
