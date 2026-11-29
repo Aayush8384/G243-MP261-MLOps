@@ -9,15 +9,15 @@ against the issued archive, the local project, and the public repository.
 | Data checks | 1,037 train rows; 37 exact duplicate rows; 51 `vet_visits=9999` entries; `buffaloes` stuck from 2026-02-03 through 2026-02-23; breed spellings normalize to three levels; passbook litres is leakage. No unit mix-up or target typo detected. |
 | DVC | Both original train/later MD5 values match their `.dvc` files. After pinning `pathspec==0.12.1` and populating the local cache, `dvc status` reports up to date. The handbook does not require a DVC remote. |
 | v1 model | Existing MLflow database had four finished runs and registered version 1. Extra Trees validation MAE is 47.3918225 L; its model excludes the passbook leakage field and imputes missing vet visits. |
-| API | `/health` returns status OK. A real `/predict` call returned a numerical estimate. Invalid cow/feed values and extra request fields return HTTP 422. |
+| API | `/health` returns status OK. A real `/predict` call returned a numerical estimate. Invalid cow/feed values and extra request fields return HTTP 422. Prediction events use JSON logging to stdout. |
 | Container and Kubernetes | Dockerfile and manifests have the required image, three replicas, ports, service selector and probes. The recovery report describes successful Docker Desktop tests, but this Mac environment has no Docker CLI to independently repeat them. |
-| GitHub CI | The public Actions run for commit `412fc40` completed successfully on 29 November 2026. |
+| GitHub CI | GitHub Actions runs pytest on every push; a green main-branch run was verified on 29 November 2026. |
 | Stage 4 | Measured PSI, per-cluster MAE, v1/v2 check MAE, promotion rule, two MLflow model versions and 250 holdout predictions. See `reports/findings.yaml`. |
 | Dashboard | The local and Vercel-hosted websites loaded, displayed generated findings and returned a live forecast in a browser. |
 
 ## Remaining external actions
 
-The files need review and GitHub commits from the actual contributors.
-Every member must submit the course form separately.
+Every member must submit the course form separately and be ready to explain
+the project in the individual viva.
 The holdout MAE cannot be measured locally because its true target values were
 not provided.

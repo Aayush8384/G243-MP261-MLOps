@@ -2,6 +2,7 @@
 
 import json
 import logging
+import sys
 from pathlib import Path
 from typing import Literal
 
@@ -35,7 +36,7 @@ class JsonFormatter(logging.Formatter):
 logger = logging.getLogger("mp261.vercel")
 logger.setLevel(logging.INFO)
 if not logger.handlers:
-    stream = logging.StreamHandler()
+    stream = logging.StreamHandler(sys.stdout)
     stream.setFormatter(JsonFormatter())
     logger.addHandler(stream)
 

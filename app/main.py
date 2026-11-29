@@ -1,6 +1,7 @@
 """FastAPI inference service. Requires models/model.joblib after Stage 2."""
 import logging
 import json
+import sys
 from pathlib import Path
 from typing import Literal
 
@@ -33,7 +34,7 @@ class JsonFormatter(logging.Formatter):
 logger = logging.getLogger("mp261")
 logger.setLevel(logging.INFO)
 if not logger.handlers:
-    handler = logging.StreamHandler()
+    handler = logging.StreamHandler(sys.stdout)
     handler.setFormatter(JsonFormatter())
     logger.addHandler(handler)
 
