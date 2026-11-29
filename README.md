@@ -148,6 +148,8 @@ readiness/liveness probes.
 
 ## Hosted dashboard
 
+[Open the live MilkRoute dashboard](https://vercel-rust-eta-33.vercel.app/).
+
 `vercel/` is a deployment project with the champion model, static dashboard,
 and a small FastAPI runtime. Set `vercel` as the Vercel Root Directory when
 importing the GitHub repository, or deploy it with the Vercel CLI. Its
