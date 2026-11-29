@@ -8,8 +8,6 @@ from typing import Literal
 import joblib
 import pandas as pd
 from fastapi import FastAPI
-from fastapi.responses import FileResponse
-from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
 ROOT = Path(__file__).resolve().parent
@@ -50,12 +48,6 @@ def load_model():
 
 
 app = FastAPI(title="MP261 Village Milk Collection API", version="2.0")
-app.mount("/static", StaticFiles(directory=ROOT / "public" / "static"), name="static")
-
-
-@app.get("/")
-def dashboard():
-    return FileResponse(ROOT / "public" / "index.html")
 
 
 @app.get("/health")
