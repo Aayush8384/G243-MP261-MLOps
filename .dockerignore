@@ -8,3 +8,7 @@ mlruns
 mlartifacts
 data
 tests
+vercel
+mlflow.db
+models/model_v1.joblib
+predictions

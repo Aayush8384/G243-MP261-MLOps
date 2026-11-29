@@ -27,6 +27,16 @@ async function loadSummary() {
     $("decision-detail").textContent = "Run the monitoring pipeline to generate findings.";
   }
 }
+async function loadBackend() {
+  try {
+    const response = await fetch("/backend");
+    if (!response.ok) throw new Error("Backend unavailable");
+    const data = await response.json();
+    $("service-status").textContent = data.cluster_connected ? "Kubernetes connected · 3 replicas" : "Vercel model active · local cluster offline";
+  } catch (error) {
+    $("service-status").textContent = "Prediction service available";
+  }
+}
 document.getElementById("forecast-form").addEventListener("submit", async event => {
   event.preventDefault();
   const form = event.currentTarget;
@@ -39,6 +49,8 @@ document.getElementById("forecast-form").addEventListener("submit", async event 
     if (!response.ok) throw new Error(response.status === 422 ? "Please check the input limits and try again." : data.detail || "Prediction unavailable");
     $("prediction").innerHTML = `${Math.round(data.prediction).toLocaleString()} <span>litres</span>`;
     $("result-message").textContent = "Estimated milk collection for this centre on a typical day with these inputs.";
+    if (data.backend) $("service-status").textContent = data.backend === "kubernetes" ? "Kubernetes connected · 3 replicas" : "Vercel model active · local cluster offline";
   } catch (error) { $("result-message").textContent = error.message; }
 });
 loadSummary();
+loadBackend();

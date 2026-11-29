@@ -2,9 +2,11 @@
 
 import json
 import logging
+import os
 import sys
 from pathlib import Path
 from typing import Literal
+from urllib.request import Request, urlopen
 
 import joblib
 import pandas as pd
@@ -14,6 +16,7 @@ from pydantic import BaseModel, ConfigDict, Field
 ROOT = Path(__file__).resolve().parent
 MODEL_PATH = ROOT / "models" / "model.joblib"
 _model = None
+K8S_API_URL = os.environ.get("K8S_API_URL", "").rstrip("/")
 
 
 class PredictionRequest(BaseModel):
@@ -61,9 +64,35 @@ def summary():
     return json.loads((ROOT / "summary.json").read_text())
 
 
+@app.get("/backend")
+def backend():
+    if K8S_API_URL:
+        try:
+            with urlopen(f"{K8S_API_URL}/health", timeout=5) as response:
+                if json.load(response).get("status") == "ok":
+                    return {"backend": "kubernetes", "cluster_connected": True}
+        except Exception as exc:
+            logger.warning("kubernetes_health_failed: %s", type(exc).__name__)
+    return {"backend": "vercel", "cluster_connected": False}
+
+
 @app.post("/predict")
 def predict(request: PredictionRequest):
+    if K8S_API_URL:
+        try:
+            forwarded = Request(
+                f"{K8S_API_URL}/predict",
+                data=request.model_dump_json().encode(),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urlopen(forwarded, timeout=20) as response:
+                value = float(json.load(response)["prediction"])
+            logger.info("prediction_completed_kubernetes")
+            return {"prediction": value, "backend": "kubernetes"}
+        except Exception as exc:
+            logger.warning("kubernetes_prediction_failed: %s", type(exc).__name__)
     row = pd.DataFrame([request.model_dump()])
     value = float(load_model().predict(row)[0])
-    logger.info("prediction_completed")
-    return {"prediction": value}
+    logger.info("prediction_completed_vercel")
+    return {"prediction": value, "backend": "vercel"}
