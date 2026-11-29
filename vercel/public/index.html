@@ -26,6 +26,16 @@
       <div><span>DRIFT WATCH</span><strong id="drift-feature">—</strong><small>Most shifted feature</small></div>
       <div><span>PROMOTION</span><strong id="promotion">—</strong><small>5% improvement rule</small></div>
     </section>
+    <section class="stages" id="stages">
+      <div class="section-heading"><span class="eyebrow">PROJECT PIPELINE</span><h2>All four stages, in one place.</h2><p>The repository contains the pipeline and its generated evidence. This page runs the champion prediction service and displays the measured results.</p></div>
+      <div class="stage-grid">
+        <article class="stage-card"><span class="stage-label">STAGE 1 · DATA</span><h3>Version and clean</h3><p>The original train and later files are tracked with DVC. Code checks all seven data issues and cleans duplicates, sentinel values and breed spellings.</p><div class="stage-fact"><strong>7 checks</strong><span>37 duplicates · 51 sentinels</span></div><a href="https://github.com/Aayush8384/G243-MP261-MLOps/blob/main/src/mp261/data_checks.py">Inspect data checks</a></article>
+        <article class="stage-card"><span class="stage-label">STAGE 2 · MODEL</span><h3>Train and track</h3><p>Baseline, Random Forest and Extra Trees models were compared. MLflow records the runs and registers the selected model.</p><div class="stage-fact"><strong>47.39 L</strong><span>v1 validation MAE</span></div><a href="https://github.com/Aayush8384/G243-MP261-MLOps/blob/main/src/mp261/train.py">Inspect training code</a></article>
+        <article class="stage-card"><span class="stage-label">STAGE 3 · SERVICE</span><h3>Serve and automate</h3><p>The prediction API is live here. The repository includes Docker, three-replica Kubernetes manifests, JSON logging and a green GitHub Actions test workflow.</p><div class="stage-fact"><strong>Live API</strong><span>Docker and Kubernetes files in repo</span></div><a href="https://github.com/Aayush8384/G243-MP261-MLOps/actions">View CI runs</a></article>
+        <article class="stage-card"><span class="stage-label">STAGE 4 · MONITOR</span><h3>Measure and retrain</h3><p>Drift and group error are measured on later data. V2 met the promotion rule, and the champion produced a prediction for every holdout row.</p><div class="stage-fact"><strong>250 rows</strong><span>Holdout predictions saved</span></div><a href="https://github.com/Aayush8384/G243-MP261-MLOps/blob/main/reports/findings.yaml">Inspect findings</a></article>
+      </div>
+      <p class="stage-note">The course submission is separate: each group member must complete the required form. Kubernetes manifests are included; this Vercel site runs the prediction API, not a Kubernetes cluster.</p>
+    </section>
     <section class="workspace" id="forecast">
       <div class="section-heading"><span class="eyebrow">LIVE INFERENCE</span><h2>Forecast a collection day</h2><p>Enter values known before the milk collection. The same model serves this form and the project API.</p></div>
       <div class="grid">
