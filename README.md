@@ -106,12 +106,59 @@ The dataset includes cattle populations, fodder prices, temperature, veterinary 
 - **Data Versioning:** DVC
 - **CI:** GitHub Actions
 
-## Current Progress
+## Measured Stage 4 results
 
-- Stage 1 – Completed
-- Stage 2 – Completed
-- Stage 3 – Locally implemented and tested
-- GitHub Actions CI – Pending verification on GitHub
+The July–August data shifts most in `cows` (PSI 5.703448). Version 1's
+worst-served group is Cluster B (MAE 447.778277 L). On the last 90 rows of
+`later.csv` after sorting by date, v1 has MAE 222.390672 L and v2 has MAE
+88.286844 L. The 5% rule promotes v2; MLflow `@champion` is version 2.
+The 250 September holdout predictions are in
+`predictions/holdout_predictions.csv`.
+
+The original issued CSV bytes are preserved. The recovered holdout file had
+different line endings from the issued archive; the issued file was restored
+before prediction.
+
+## Run locally
+
+Use Python 3.12 from the repository root:
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+PYTHONPATH=src .venv/bin/python -m pytest -q
+PYTHONPATH=src .venv/bin/python -m mp261.monitor
+PYTHONPATH=src .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Open `http://127.0.0.1:8000/` for the dashboard and prediction form.
+`GET /health` and `POST /predict` are the service endpoints. The form sends
+the same eight fields to the API. The dashboard reads generated measurements
+from `reports/findings.yaml`.
+
+The monitoring command compares the preserved `models/model_v1.joblib` with
+a new v2 trained on all cleaned training records and the first 210 later
+records. It checks the last 90, applies the 5% promotion rule, updates the
+registry alias and `models/model.joblib`, and writes findings and holdout
+predictions. Re-running it with the same data reuses the registered v2.
+
+The Docker image uses `mp261-api:1.0` and serves both the API and dashboard.
+The Kubernetes manifests specify three replicas, a ClusterIP service and
+readiness/liveness probes.
+
+## Hosted dashboard
+
+`vercel/` is a deployment project with the champion model, static dashboard,
+and a small FastAPI runtime. Set `vercel` as the Vercel Root Directory when
+importing the GitHub repository, or deploy it with the Vercel CLI. Its
+`/predict`, `/health`, and `/summary` endpoints use the same model and
+findings as this repository.
+
+## Submission
+
+Each member must review and understand the work, commit their own
+contribution, and complete the course form themselves. Check the GitHub
+Actions run after every push.
 
 ---
 

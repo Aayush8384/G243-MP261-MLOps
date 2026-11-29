@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="G243 MP261 village milk collection prediction and MLOps project dashboard.">
+  <title>MilkRoute · Village Collection Forecast</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="nav"><div class="brand"><span class="brand-icon">◈</span> MilkRoute <span class="brand-tag">G243 / MP261</span></div><span class="nav-status"><i></i> Model service online</span></header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy"><span class="eyebrow">SURAT DISTRICT DAIRY COOPERATIVE · MODEL OPERATIONS</span>
+        <h1>Better plans for<br><em>every litre.</em></h1>
+        <p>Estimate a village centre’s daily milk collection, review model quality, and see how the team responds to changing data.</p>
+        <a class="primary-link" href="#forecast">Try a forecast</a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="hill hill-one"></div><div class="hill hill-two"></div><div class="milk-can"><div class="can-top"></div><div class="can-body">MILK<br><small>COLLECTION</small></div></div><span class="art-label">FROM VILLAGE TO CHILLING CENTRE</span></div>
+    </section>
+    <section class="metrics" aria-label="Project summary">
+      <div><span>MODEL</span><strong id="model-version">v1</strong><small>MLflow champion</small></div>
+      <div><span>LATER DATA</span><strong id="later-mae">—</strong><small>MAE on last 30%, litres</small></div>
+      <div><span>DRIFT WATCH</span><strong id="drift-feature">—</strong><small>Most shifted feature</small></div>
+      <div><span>PROMOTION</span><strong id="promotion">—</strong><small>5% improvement rule</small></div>
+    </section>
+    <section class="workspace" id="forecast">
+      <div class="section-heading"><span class="eyebrow">LIVE INFERENCE</span><h2>Forecast a collection day</h2><p>Enter values known before the milk collection. The same model serves this form and the project API.</p></div>
+      <div class="grid">
+        <form id="forecast-form" class="panel form-panel">
+          <div class="form-grid">
+            <label>Cows <input name="cows" type="number" min="0" max="350" value="120" required></label>
+            <label>Buffaloes <input name="buffaloes" type="number" min="0" value="80" required></label>
+            <label>Fodder price (₹/kg) <input name="fodder_price_rs" type="number" min="0" step="0.1" value="18" required></label>
+            <label>Temperature (°C) <input name="temp_c" type="number" step="0.1" value="32" required></label>
+            <label>Vet visits <input name="vet_visits" type="number" min="0" value="2" required></label>
+            <label>Feed sold (kg) <input name="feed_kg" type="number" min="50" step="0.1" value="400" required></label>
+            <label>Breed mix <select name="breed_mix"><option>desi</option><option>crossbred</option><option>mixed</option></select></label>
+            <label>Village cluster <select name="village_cluster"><option>Cluster A</option><option>Cluster B</option><option>Cluster C</option></select></label>
+          </div>
+          <button type="submit">Calculate forecast</button><p class="form-note">Limits: cows ≤ 350 · feed sold ≥ 50 kg</p>
+        </form>
+        <div class="result-panel panel"><span class="eyebrow">ESTIMATED DAILY COLLECTION</span><div id="prediction" class="prediction">— <span>litres</span></div><p id="result-message">Your estimate will appear here after you calculate a forecast.</p><div class="result-rule"></div><p class="muted">Use this estimate to plan truck space and chilling capacity. Real collection may vary.</p></div>
+      </div>
+    </section>
+    <section class="evidence"><div class="section-heading"><span class="eyebrow">MODEL EVIDENCE</span><h2>Measured, monitored, retrained.</h2><p>Results are read from the project's generated findings file.</p></div>
+      <div class="evidence-grid"><div class="panel"><h3>Drift by feature</h3><p>Population Stability Index · 10 reference bins</p><div id="psi-chart" class="bars"></div></div><div class="panel"><h3>MAE by village cluster</h3><p>Version 1 on July–August records</p><div id="group-chart" class="bars"></div></div></div>
+      <div class="decision panel"><div><span class="eyebrow">RETRAINING DECISION</span><h3 id="decision-title">Loading evaluation…</h3><p id="decision-detail"></p></div><div class="decision-numbers"><div><small>v1 check MAE</small><strong id="v1-mae">—</strong></div><div><small>v2 check MAE</small><strong id="v2-mae">—</strong></div></div></div>
+    </section>
+  </main>
+  <footer><span>SCSE3040 MLOps · Group G243 · MP261</span><span>Village Milk Collection, Surat</span></footer>
+</body>
+</html>

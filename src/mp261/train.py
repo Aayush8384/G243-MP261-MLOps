@@ -151,6 +151,7 @@ def train_v1(config_path="params.yaml"):
 
     model_path = model_directory / "model.joblib"
     joblib.dump(final_model, model_path)
+    joblib.dump(final_model, model_directory / "model_v1.joblib")
 
     # 12. Register selected model in MLflow
     mlflow.set_tracking_uri(tracking_uri)

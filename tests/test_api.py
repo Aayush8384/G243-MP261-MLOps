@@ -28,6 +28,16 @@ def test_predict_rejects_feed_below_50():
     assert client.post("/predict", json=payload).status_code == 422
 
 
+def test_predict_rejects_unrequested_fields():
+    payload = {
+        "cows": 100, "buffaloes": 10, "fodder_price_rs": 5.0,
+        "temp_c": 32.0, "vet_visits": 2, "feed_kg": 100.0,
+        "breed_mix": "desi", "village_cluster": "Cluster A",
+        "litres_paid_in_passbook": 500.0,
+    }
+    assert client.post("/predict", json=payload).status_code == 422
+
+
 def test_predict_uses_model(monkeypatch):
     class FakeModel:
         def predict(self, frame):

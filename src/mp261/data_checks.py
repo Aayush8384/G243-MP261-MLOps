@@ -73,7 +73,7 @@ def inspect_data(train, holdout):
         "present": sentinel_count > 0,
         "column": sentinel_column if sentinel_count > 0 else None,
         "value": sentinel_value if sentinel_count > 0 else None,
-        "count": sentinel_count
+        "count": sentinel_count if sentinel_count > 0 else None
     }
 
     # 4. Duplicate row detection
@@ -81,7 +81,7 @@ def inspect_data(train, holdout):
 
     findings["duplicate_rows"] = {
         "present": duplicate_count > 0,
-        "count": duplicate_count
+        "count": duplicate_count if duplicate_count > 0 else None
     }
 
 
@@ -110,11 +110,12 @@ def inspect_data(train, holdout):
 
     longest_run = run_details.loc[run_details["count"].idxmax()]
 
+    stuck = int(longest_run["count"]) >= 30
     findings["stuck_sensor"] = {
-        "present": int(longest_run["count"]) >= 30,
-        "column": sensor_column,
-        "start_date": str(longest_run["start_date"]),
-        "end_date": str(longest_run["end_date"])
+        "present": stuck,
+        "column": sensor_column if stuck else None,
+        "start_date": str(longest_run["start_date"]) if stuck else None,
+        "end_date": str(longest_run["end_date"]) if stuck else None
     }
 
         # 6. Target typo detection
@@ -144,7 +145,7 @@ def inspect_data(train, holdout):
 
     findings["target_typos"] = {
         "present": typo_count > 0,
-        "count": int(typo_count)
+        "count": int(typo_count) if typo_count > 0 else None
     }
 
 

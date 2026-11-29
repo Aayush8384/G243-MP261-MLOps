@@ -7,10 +7,14 @@ from typing import Literal
 import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, ConfigDict, Field
+import yaml
 
 
 class PredictionRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     # The client's constraints must be validated here, before inference.
     cows: int = Field(..., ge=0, le=350)
     buffaloes: int = Field(..., ge=0)
@@ -34,6 +38,7 @@ if not logger.handlers:
     logger.addHandler(handler)
 
 app = FastAPI(title="MP261 Village Milk Collection API", version="1.0")
+app.mount("/static", StaticFiles(directory="web"), name="static")
 MODEL_PATH = Path("models/model.joblib")
 _model = None
 
@@ -48,6 +53,16 @@ def load_model():
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
+
+@app.get("/")
+def dashboard():
+    return FileResponse("web/index.html")
+
+
+@app.get("/summary")
+def summary():
+    return yaml.safe_load(Path("reports/findings.yaml").read_text())
 
 
 @app.post("/predict")
