@@ -5,7 +5,7 @@ services:
     name: g243-mp261-milkroute
     runtime: docker
     plan: free
-    dockerfilePath: ./deploy/Dockerfile.runtime
+    dockerfilePath: ./Dockerfile
     dockerContext: .
     healthCheckPath: /health
     envVars:
